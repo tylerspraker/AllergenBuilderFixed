@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlerGen Builder V1</title>
+  <link rel="stylesheet" href="builder.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+  <header class="builder-hero">
+    <div>
+      <p class="eyebrow">AlerGen Builder V1</p>
+      <h1>Build restaurant allergen websites.</h1>
+      <p>Enter a restaurant’s menu data, preview the guest site, and export GitHub-ready files using your polished AlerGen design template.</p>
+    </div>
+    <div class="hero-actions">
+      <button id="loadSampleBtn" class="secondary">Load Sample</button>
+      <button id="exportBtn" class="primary">Export Website ZIP</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>Restaurant Info</h2>
+      <label>Restaurant Name <input id="restaurantName" placeholder="Example: Restaurant Name" /></label>
+      <label>Disclaimer <textarea id="disclaimer" rows="4">Always tell your server about allergies before ordering. Ingredient lists can change, and cross-contact may be possible.</textarea></label>
+    </section>
+
+    <section class="panel">
+      <h2>Allergens</h2>
+      <p class="hint">Separate allergens with commas.</p>
+      <textarea id="allergensInput" rows="4">Wheat, Soy/Soybeans, Dairy, Tree Nuts, Peanuts, Shellfish, Fish, Eggs, Sesame, Allium, Gluten, Nightshade</textarea>
+      <button id="refreshAllergensBtn" class="secondary full">Refresh Allergen Columns</button>
+    </section>
+
+    <section class="panel wide">
+      <div class="row">
+        <div>
+          <h2>Menu Data</h2>
+          <p class="hint">Use Contains for direct allergens, Cross Contamination for shared fryer/prep risk, and Clear when the item is okay for that allergen. Descriptions are optional.</p>
+        </div>
+        <button id="addSectionBtn" class="primary">Add Section</button>
+      </div>
+      <div id="sectionsContainer"></div>
+    </section>
+
+    <section class="panel wide">
+      <div class="row">
+        <div>
+          <h2>Live Preview</h2>
+          <p class="hint">This preview uses the actual exported guest-facing website template.</p>
+        </div>
+        <button id="previewBtn" class="secondary">Refresh Preview</button>
+      </div>
+      <iframe id="previewFrame" title="Preview"></iframe>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+  <script src="builder.js"></script>
+</body>
+</html>
